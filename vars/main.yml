@@ -1,41 +1,9 @@
 ---
 # vars file for openbao
 
-# GPG key and repository locations for OpenBao.
-openbao_gpg_key_url: "https://openbao.org/assets/openbao-gpg-pub-20240618.asc"
-openbao_gpg_key_path: "{{ openbao_download_dir.rstrip('/') + '/openbao_public_key.asc' }}"
-
-# Select the APT repository task file by distribution and major version.
-_openbao_apt_repository_tasks:
-  default: repository_apt_legacy.yml
-  true: repository_apt_deb822.yml
-
-openbao_apt_repository_tasks: "{{ _openbao_apt_repository_tasks[((ansible_facts['distribution'] == 'Debian') and (ansible_facts['distribution_major_version'] | int >= 13)) | string | lower] | default(_openbao_apt_repository_tasks['default']) }}"
-
-# Legacy one-line APT repository (used on Debian < 13 and other apt-based distros).
-openbao_apt_repository: "deb [signed-by=/usr/share/keyrings/openbao-archive-keyring.gpg] https://pkgs.openbao.org/deb stable main"
-
-# deb822 APT repository fields (used on Debian 13+).
-openbao_deb822_uris: "https://pkgs.openbao.org/deb"
-openbao_deb822_suites: "stable"
-openbao_deb822_components: "main"
-
-openbao_yum_repository_baseurl: "https://pkgs.openbao.org/rpm/$basearch"
-openbao_yum_repository_gpgkey: "https://openbao.org/assets/openbao-gpg-pub-20240618.asc"
-
-# Determine package name including version, based on package manager.
-# For apt, the syntax is "name=version". For rpm-based managers, the
-# common convention is "name-version".
+# The package name including the version: "name=version" for apt, "name-version" otherwise.
 _openbao_package_name:
   default: "openbao-{{ openbao_version }}"
   apt: "openbao={{ openbao_version }}"
 
 openbao_package_name: "{{ _openbao_package_name[ansible_facts['pkg_mgr']] | default(_openbao_package_name['default']) }}"
-
-# Determine directory mode based on path
-# /tmp requires 1777 (sticky bit) to work properly with apt and other tools
-_openbao_download_dir_mode:
-  default: "0755"
-  "/tmp": "1777"
-
-openbao_download_dir_mode: "{{ _openbao_download_dir_mode[openbao_download_dir] | default(_openbao_download_dir_mode['default']) }}"

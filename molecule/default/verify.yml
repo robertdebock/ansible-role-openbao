@@ -5,6 +5,15 @@
   gather_facts: false
 
   tasks:
-    - name: Verify OpenBao binary works
-      ansible.builtin.command: bao --version
+    - name: Read the OpenBao version
+      ansible.builtin.command:
+        cmd: bao version
+      register: verify_bao_version
       changed_when: false
+
+    - name: Check that the requested version is installed
+      ansible.builtin.assert:
+        that:
+          - verify_bao_version.stdout is search('OpenBao v2\\.6\\.2\\b')
+        fail_msg: "{{ verify_bao_version.stdout }}"
+        quiet: true

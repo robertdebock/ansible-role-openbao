@@ -32,6 +32,7 @@ The machine needs to be prepared. In CI this is done using [`molecule/default/pr
 
   roles:
     - role: robertdebock.bootstrap
+    - role: robertdebock.openbao_repository
 ```
 
 Also see a [full explanation and example](https://robertdebock.nl/how-to-use-these-roles.html) on how to use these roles.
@@ -42,22 +43,11 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 
 ```yaml
 ---
-
 # defaults file for openbao
 
-# Version of OpenBao to install. This value is used to select the
-# package version from your configured package repositories.
-# Example: "2.5.0"
+# Version of OpenBao to install, from the upstream repository that
+# robertdebock.openbao_repository configures.
 openbao_version: "2.6.2"
-
-# Directory to store temporary downloaded artifacts (for example,
-# plugin archives). This directory is created before any downloads.
-openbao_download_dir: "/tmp"
-
-# Whether to validate TLS certificates when downloading the OpenBao
-# GPG key. When false, TLS certificate validation is disabled
-# (insecure; use only in controlled environments).
-openbao_validate_certs: false
 ```
 
 ## [Requirements](#requirements)
@@ -71,6 +61,7 @@ The following roles are used to prepare a system. You can prepare your system in
 | Requirement | GitHub | GitLab |
 |-------------|--------|--------|
 |[robertdebock.bootstrap](https://galaxy.ansible.com/robertdebock/bootstrap)|[![Build Status GitHub](https://github.com/robertdebock/ansible-role-bootstrap/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-bootstrap/actions)|[![Build Status GitLab](https://gitlab.com/robertdebock-iac/ansible-role-bootstrap/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-bootstrap)|
+|[robertdebock.openbao_repository](https://galaxy.ansible.com/robertdebock/openbao_repository)|[![Build Status GitHub](https://github.com/robertdebock/ansible-role-openbao_repository/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-openbao_repository/actions)|[![Build Status GitLab](https://gitlab.com/robertdebock-iac/ansible-role-openbao_repository/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-openbao_repository)|
 
 ## [Context](#context)
 

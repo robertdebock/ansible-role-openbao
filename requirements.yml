@@ -1,5 +1,6 @@
 ---
 roles:
   - name: robertdebock.bootstrap
+  - name: robertdebock.openbao_repository
 collections:
   - name: community.general
